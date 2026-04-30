@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gibson Tube Amp Archive | 1950-1970</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --vintage-gold: #c5a059;
+            --mahogany: #2d1b14;
+            --tolex: #1a1a1a;
+            --glow: rgba(255, 184, 77, 0.4);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0f0f;
+            color: #e5e5e5;
+        }
+        h1, h2, h3, .vintage-font {
+            font-family: 'Crimson Pro', serif;
+        }
+        .amp-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+        .amp-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--vintage-gold);
+            box-shadow: 0 10px 30px -10px var(--glow);
+        }
+        .filter-btn.active {
+            background-color: var(--vintage-gold);
+            color: var(--mahogany);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--vintage-gold); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/5 bg-[#0a0a0a]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(217,119,6,0.5)]">
+                    <i data-lucide="zap" class="text-black fill-current"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-bold tracking-tighter vintage-font block leading-none">GIBSON</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-amber-500/80 font-semibold">The Golden Era Archive</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60">
+                <a href="#" class="hover:text-amber-500 transition-colors">History</a>
+                <a href="#" class="hover:text-amber-500 transition-colors">Tube Charts</a>
+                <a href="#" class="hover:text-amber-500 transition-colors">Resources</a>
+                <button class="bg-amber-600/10 border border-amber-600/20 text-amber-500 px-4 py-2 rounded-md hover:bg-amber-600 hover:text-black transition-all">
+                    Contribute
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative py-24 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-6 relative text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight">Vintage Gibson <br><span class="text-amber-500">Schematic Repository</span></h1>
+            <p class="text-lg text-white/50 max-w-2xl mx-auto mb-10">
+                A technical database covering the transition from the "Brown Era" through the "Crestline" and "Medalist" periods. 1950 &ndash; 1970.
+            </p>
+            
+            <!-- Search & Filters -->
+            <div class="max-w-3xl mx-auto bg-[#1a1a1a] p-2 rounded-2xl border border-white/5 shadow-2xl">
+                <div class="flex flex-col md:flex-row gap-2">
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 w-5 h-5"></i>
+                        <input type="text" id="searchInput" placeholder="Search by model (e.g., GA-40, Falcon...)" 
+                               class="w-full bg-transparent border-none focus:ring-0 pl-12 py-4 text-white placeholder:text-white/20">
+                    </div>
+                    <div class="flex p-1 bg-black/40 rounded-xl">
+                        <button onclick="filterYear('all')" class="filter-btn active px-6 py-3 rounded-lg text-sm font-bold transition-all">All</button>
+                        <button onclick="filterYear('50s')" class="filter-btn px-6 py-3 rounded-lg text-sm font-bold transition-all">1950s</button>
+                        <button onclick="filterYear('60s')" class="filter-btn px-6 py-3 rounded-lg text-sm font-bold transition-all">1960s</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        <div id="ampGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Content Injected via JS -->
+        </div>
+        
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-24">
+            <i data-lucide="frown" class="w-16 h-16 text-white/10 mx-auto mb-4"></i>
+            <h3 class="text-xl font-bold text-white/40">No schematics found matching your criteria.</h3>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-black py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-white/30 text-sm">© 2026 Gibson Golden Era Archive. For educational and repair purposes only.</p>
+            <div class="flex gap-6 text-white/30">
+                <a href="#" class="hover:text-amber-500 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-amber-500 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-amber-500 transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Database of Schematics
+        const ampData = [
+            { id: 1, model: "GA-20", name: "Two-Tone", year: 1950, tubes: "2x6V6, 12AY7", power: "12W", era: "50s", file: "ga20_1950.pdf" },
+            { id: 2, model: "GA-40", name: "Les Paul", year: 1952, tubes: "2x5881, 12AY7", power: "16W", era: "50s", file: "ga40_lespaul.pdf" },
+            { id: 3, model: "GA-5", name: "Les Paul Junior", year: 1954, tubes: "1x6V6, 12AX7", power: "5W", era: "50s", file: "ga5_lpjr.pdf" },
+            { id: 4, model: "GA-6", name: "Lancer", year: 1959, tubes: "2x6V6, 12AX7", power: "15W", era: "50s", file: "ga6_lancer.pdf" },
+            { id: 5, model: "GA-19RVT", name: "Falcon", year: 1961, tubes: "2x6V6, 12AX7", power: "15W", era: "60s", file: "ga19rvt_falcon.pdf" },
+            { id: 6, model: "GA-77", name: "Vanguard", year: 1962, tubes: "2x6L6GC, 12AX7", power: "25W", era: "60s", file: "ga77_vanguard.pdf" },
+            { id: 7, model: "GA-30RV", name: "Invader", year: 1965, tubes: "2x7591, 12AX7", power: "25W", era: "60s", file: "ga30rv_invader.pdf" },
+            { id: 8, model: "GA-100", name: "Bassman (HCV)", year: 1968, tubes: "4x6L6GC", power: "100W", era: "60s", file: "ga100_bass.pdf" },
+            { id: 9, model: "GA-20RVT", name: "Minuteman", year: 1967, tubes: "2xEL84, 12AX7", power: "12W", era: "60s", file: "ga20rvt_minuteman.pdf" }
+        ];
+
+        let currentEra = 'all';
+        let searchQuery = '';
+
+        function renderAmps() {
+            const grid = document.getElementById('ampGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            const filtered = ampData.filter(amp => {
+                const matchesEra = currentEra === 'all' || amp.era === currentEra;
+                const matchesSearch = amp.model.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                     amp.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesEra && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(amp => `
+                <div class="amp-card bg-[#141414] rounded-2xl overflow-hidden group">
+                    <div class="h-48 bg-[#0a0a0a] flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/weave.png')]"></div>
+                        <i data-lucide="layers" class="w-12 h-12 text-amber-500/20 group-hover:text-amber-500/40 transition-colors"></i>
+                        <div class="absolute top-4 right-4 bg-black/60 px-3 py-1 rounded-full text-[10px] font-bold text-amber-500 border border-amber-500/20">
+                            ${amp.year}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-1">${amp.model}</h3>
+                        <p class="text-amber-500/80 text-sm font-semibold mb-4 uppercase tracking-wider">${amp.name}</p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="flex justify-between text-xs border-b border-white/5 pb-2">
+                                <span class="text-white/40">Tubes</span>
+                                <span class="text-white/80 font-mono">${amp.tubes}</span>
+                            </div>
+                            <div class="flex justify-between text-xs border-b border-white/5 pb-2">
+                                <span class="text-white/40">Output</span>
+                                <span class="text-white/80 font-mono">${amp.power}</span>
+                            </div>
+                        </div>
+
+                        <a href="schematics/${amp.file}" target="_blank" 
+                           class="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-amber-600 hover:text-black py-3 rounded-xl transition-all font-bold text-sm">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            Download Schematic
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function filterYear(era) {
+            currentEra = era;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase().includes(era.replace('s', ''))) {
+                    btn.classList.add('active');
+                } else if (era === 'all' && btn.innerText === 'All') {
+                    btn.classList.add('active');
+                }
+            });
+            renderAmps();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderAmps();
+        });
+
+        // Initialize
+        window.onload = () => {
+            renderAmps();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
